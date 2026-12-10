@@ -35,8 +35,8 @@ sudo ./scripts/deploy_all.sh --env=production
 | Perintah Eksekusi | Fungsi Utama | Modul |
 | :--- | :--- | :--- |
 | `sudo ./scripts/deploy_all.sh --env=production` | Master installer idempoten (Zero-Touch Clean VM) | P13 & P15 |
-| `sudo bash scripts/run_lynis_audit.sh` | Eksekusi benchmark keamanan CIS/ISO via Lynis | P12 (Anggota A) |
-| `bash tests/peer_audit_suite.sh <IP_TARGET>` | Pemindaian Nmap & Stress Test `ab -n 5000 -c 100` | P14 (Anggota C) |
-| `bash tests/chaos_injection.sh` | Uji `kill -9` (<2s MTTR), uji DB mati (Custom 503), & FIM | P14 & P15 (Anggota C) |
-| `sudo bash scripts/backup_restore_db.sh backup` | Backup PostgreSQL terenkripsi GPG AES-256 | P15 (Anggota D) |
-| `sudo bash scripts/backup_restore_db.sh restore` | SOP Disaster Recovery restore database darurat | P15 (Anggota D) |
+| `sudo bash scripts/run_lynis_audit.sh` | Eksekusi benchmark keamanan CIS/ISO via Lynis | P12 |
+| `bash tests/peer_audit_suite.sh <IP_TARGET>` | Pemindaian Nmap & Stress Test `ab -n 5000 -c 100` | P14 |
+| `bash tests/chaos_injection.sh` | Uji `kill -9` (<2s MTTR), uji DB mati (Custom 503), & FIM | P14 & P15 |
+| `sudo bash scripts/backup_restore_db.sh backup` | Backup PostgreSQL terenkripsi GPG AES-256 | P15 |
+| `sudo bash scripts/backup_restore_db.sh restore` | SOP Disaster Recovery restore database darurat | P15 |

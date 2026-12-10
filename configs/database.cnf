@@ -1,0 +1,10 @@
+# VokaGuard Isolated PostgreSQL Hardening Configuration
+# Enforces loopback-only binding & SCRAM-SHA-256 authentication
+
+listen_addresses = '127.0.0.1'
+password_encryption = 'scram-sha-256'
+max_connections = 150
+log_connections = on
+log_disconnections = on
+statement_timeout = 15000
+idle_in_transaction_session_timeout = 30000

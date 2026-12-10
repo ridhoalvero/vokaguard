@@ -1,0 +1,11 @@
+# Fail2ban Intrusion Prevention Configuration (Pertemuan 12 Compliance)
+[DEFAULT]
+bantime = 1h
+findtime = 10m
+maxretry = 5
+
+[sshd]
+enabled = true
+port = ssh
+logpath = %(sshd_log)s
+backend = systemd

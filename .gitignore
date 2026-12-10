@@ -1,0 +1,20 @@
+# Environment & Secrets
+.env
+*.env
+
+# Go Build Artifacts
+app/vokaguard
+app/vokaguard_bin
+*.exe
+*.out
+
+# Logs, Exports & Audit Evidence
+*.log
+*.csv
+*.gpg
+*.sql.bak
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,8 @@
+# Principle of Least Privilege - Granular Sudoers (Pertemuan 12 Slide 15)
+Cmnd_Alias VOKAGUARD_OPS = /usr/bin/systemctl restart nginx, \
+                           /usr/bin/systemctl reload nginx, \
+                           /usr/bin/systemctl status nginx, \
+                           /usr/bin/systemctl restart vokaguard.service, \
+                           /usr/bin/systemctl status vokaguard.service
+
+%vokaguard ALL=(ALL) VOKAGUARD_OPS

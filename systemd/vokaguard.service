@@ -1,0 +1,40 @@
+[Unit]
+Description=VokaGuard Enterprise Multi-Tier Telemetry & Audit Service
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=vokaguard
+Group=vokaguard
+WorkingDirectory=/opt/vokaguard
+EnvironmentFile=/etc/vokaguard/vokaguard.env
+ExecStart=/opt/vokaguard/bin/vokaguard
+Restart=always
+RestartSec=1s
+
+# --- Filesystem & Namespace Sandboxing ---
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectProc=default
+ReadWritePaths=/var/lib/vokaguard/exports /var/log/vokaguard
+
+# --- Kernel & Privilege Hardening ---
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
